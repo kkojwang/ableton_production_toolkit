@@ -22,14 +22,14 @@ Generate a fully structured Ableton session with curated drum samples in one com
 
 ```bash
 # First time: generate a config to customize
-python3 session_templater.py --create-config --style techno
+python3 session_templater.py --create-config --style hiphop
 
-# Edit template_techno.yaml to taste, then generate:
+# Edit template_hiphop.yaml to taste, then generate:
 python3 session_templater.py \
     --base default.als \
-    --config template_techno.yaml \
+    --config template_hiphop.yaml \
     --samples ~/Splice/sounds \
-    --vibe dark \
+    --vibe trap \
     --picks 4 \
     -o my_project/session.als
 ```
@@ -212,26 +212,26 @@ Weather modes: `auto`, `stormy`, `calm`, `breezy`, `humid`
 ## Example Workflow
 
 ```bash
-# 1. Create a techno session config
-python3 session_templater.py --create-config --style techno
+# 1. Create a hip hop session config
+python3 session_templater.py --create-config --style hiphop
 
-# 2. Generate the session with dark drum samples from Splice
+# 2. Generate the session with trap drum samples from Splice
 python3 session_templater.py \
     --base default.als \
-    --config template_techno.yaml \
+    --config template_hiphop.yaml \
     --samples ~/Splice/sounds \
     --picks 4 \
-    -o techno_project/session.als
+    -o hiphop_project/session.als
 
 # 3. Generate some Euclidean rhythms
-python3 euclidean_rhythm_gen.py --preset four-on-floor --bpm 130 -o techno_project/rhythm_main.mid
-python3 euclidean_rhythm_gen.py --preset polymetric --bpm 130 -o techno_project/rhythm_poly.mid
+python3 euclidean_rhythm_gen.py --preset halftime --bpm 90 -o hiphop_project/rhythm_main.mid
+python3 euclidean_rhythm_gen.py --preset tresillo --bpm 90 -o hiphop_project/rhythm_perc.mid
 
 # 4. Generate a weather-driven pattern for inspiration
-python3 euclidean_rhythm_gen.py --weather toronto --verbose -o techno_project/rhythm_weather.mid
+python3 euclidean_rhythm_gen.py --weather toronto --verbose -o hiphop_project/rhythm_weather.mid
 
 # 5. Open session.als in Ableton
-#    - Add techno_project/ to browser sidebar
+#    - Add hiphop_project/ to browser sidebar
 #    - Drag samples from session_samples/ onto drum tracks
 #    - Drag .mid files onto MIDI tracks
 #    - Swap, tweak, produce
